@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>同学新年祝福</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #87ceeb;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 青春洋溢的背景元素 */
+        .youth-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff6b6b;
+            opacity: 0.6;
+            border-radius: 2px;
+        }
+        
+        .confetti:nth-child(2n) {
+            background-color: #4ecdc4;
+        }
+        
+        .confetti:nth-child(3n) {
+            background-color: #45b7d1;
+        }
+        
+        .confetti:nth-child(4n) {
+            background-color: #f9ca24;
+        }
+        
+        /* 浮动动画 */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+        
+        /* 信封容器 */
+        .envelope-container {
+            text-align: center;
+            position: relative;
+        }
+        
+        .envelope {
+            width: 280px;
+            height: 200px;
+            background-color: #fef5e7;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .envelope:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 信封封签 */
+        .seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+        }
+        
+        /* 信封打开动画 */
+        @keyframes openEnvelope {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+        
+        .envelope.open {
+            animation: openEnvelope 0.6s ease;
+        }
+        
+        /* 祝福内容 */
+        .wish-content {
+            margin-top: 30px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            max-width: 500px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            margin: 30px auto 0;
+        }
+        
+        .wish-content.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .wish-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        /* 标题 */
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 32px;
+            font-weight: 600;
+        }
+        
+        /* 重新生成按钮 */
+        .regenerate-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .regenerate-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- 青春洋溢的背景元素 -->
+    <div class="youth-decoration" id="youthDecoration"></div>
+    
+    <div class="container">
+        <h1>同学新年祝福</h1>
+        
+        <div class="envelope-container">
+            <div class="envelope" id="envelope">
+                <div class="seal">福</div>
+            </div>
+        </div>
+        
+        <div class="wish-content" id="wishContent">
+            <div class="wish-text" id="wishText"></div>
+            <button class="regenerate-btn" onclick="generateWish()">重新生成祝福</button>
+            <button class="regenerate-btn" onclick="generateQRCode()" style="margin-top: 10px;">生成二维码</button>
+            <div id="qrcodeContainer" style="margin-top: 20px; display: none;">
+                <div id="qrcode" style="margin: 0 auto; width: 200px; height: 200px;"></div>
+                <p style="margin-top: 10px; font-size: 14px; color: #666;">扫码分享祝福</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 同学间祝福语言库
+        const classmateWishes = [
+            "{name}，新年快乐呀！新的一年希望你学业顺顺利利，每天都能笑哈哈的。咱们的友谊要一直好好的，一起加油，一起变优秀！",
+            "{name}！新年到啦，祝你在新的一年里学习进步，想做的事都能成。咱们同学一场不容易，友谊长存哦，有空多联系！",
+            "嘿，{name}同学！新年快乐！新的一年希望你身体健康，学习越来越棒，每天都过得开心。咱们的同窗情谊要一直保持下去呀！",
+            "{name}，新年快乐！新的一年愿你能保持对生活的热爱，勇敢追逐自己的梦想。有什么需要帮忙的尽管说，咱们永远是好朋友！",
+            "{name}，新年好！祝你在新的一年里学业有成，每天都充满活力。咱们一起走过的日子很珍贵，友谊要一直延续下去哦！",
+            "{name}同学，新年快乐！新的一年希望你能收获更多知识，结交更多朋友，每天都过得充实快乐。咱们有空可以一起出来玩呀！",
+            "嘿，{name}！新年快乐！新的一年愿你能勇敢面对挑战，所有的努力都能得到回报。咱们的友谊要像老酒一样，越陈越香！",
+            "{name}，新年快乐！新的一年希望你身体健康，学习进步，心情愉悦。咱们同学之间的情谊要一直保持下去，有空常联系！",
+            "{name}同学，新年好！祝你在新的一年里心想事成，梦想成真。咱们一起度过的校园时光很美好，友谊长存！",
+            "{name}，新年快乐！新的一年愿你能保持积极向上的心态，每天都过得开心快乐。咱们永远是最好的同学，最好的朋友！"
+        ];
+        
+        // 获取URL参数
+        function getUrlParams() {
+            const params = {};
+            const url = window.location.href;
+            const paramStr = url.split('?')[1] || '';
+            const paramPairs = paramStr.split('&');
+            
+            paramPairs.forEach(pair => {
+                const [key, value] = pair.split('=');
+                if (key) {
+                    params[decodeURIComponent(key)] = decodeURIComponent(value || '');
+                }
+            });
+            
+            return params;
+        }
+        
+        // 生成随机祝福
+        function generateWish() {
+            const params = getUrlParams();
+            const name = params.name || '同学';
+            
+            const randomIndex = Math.floor(Math.random() * classmateWishes.length);
+            let wish = classmateWishes[randomIndex];
+            wish = wish.replace('{name}', name);
+            
+            document.getElementById('wishText').textContent = wish;
+        }
+        
+        // 初始化背景元素
+        function initBackground() {
+            const decoration = document.getElementById('youthDecoration');
+            
+            // 创建彩色纸屑
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = Math.random() * 100 + '%';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.animation = `float ${Math.random() * 5 + 3}s ease-in-out infinite`;
+                decoration.appendChild(confetti);
+            }
+        }
+        
+        // 信封点击事件
+        document.getElementById('envelope').addEventListener('click', function() {
+            this.classList.add('open');
+            const wishContent = document.getElementById('wishContent');
+            wishContent.classList.add('show');
+            generateWish();
+        });
+        
+        // 生成二维码函数
+        function generateQRCode() {
+            const qrcodeContainer = document.getElementById('qrcodeContainer');
+            const qrcode = document.getElementById('qrcode');
+            
+            // 显示加载状态
+            qrcode.innerHTML = '<p style="font-size: 16px; color: #666;">正在生成二维码...</p>';
+            qrcodeContainer.style.display = 'block';
+            
+            try {
+                // 清空容器
+                qrcode.innerHTML = '';
+                
+                // 获取当前页面的完整URL
+                const currentUrl = window.location.href;
+                
+                // 直接使用img标签，设置src为QRServer API
+                const qrImg = document.createElement('img');
+                const qrSize = 250;
+                // 使用更可靠的二维码生成服务
+                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${qrSize}x${qrSize}&data=${encodeURIComponent(currentUrl)}&ecc=L`;
+                qrImg.src = qrUrl;
+                qrImg.alt = '祝福二维码';
+                qrImg.style.width = `${qrSize}px`;
+                qrImg.style.height = `${qrSize}px`;
+                qrImg.style.border = '1px solid #eee';
+                qrImg.style.padding = '5px';
+                qrImg.style.backgroundColor = '#fff';
+                
+                // 添加加载失败处理
+                qrImg.onerror = function() {
+                    console.error('二维码图片加载失败');
+                    qrcode.innerHTML = '<p style="color: red;">二维码生成失败，请检查网络连接</p>';
+                };
+                
+                // 添加到容器
+                qrcode.appendChild(qrImg);
+                
+                // 添加使用说明
+                const infoDiv = document.createElement('div');
+                infoDiv.style.marginTop = '15px';
+                infoDiv.style.fontSize = '14px';
+                infoDiv.style.color = '#666';
+                infoDiv.innerHTML = `
+                    <p>💡 使用说明：</p>
+                    <p style="font-weight: bold; color: #27ae60;">跨网络分享祝福</p>
+                    <p>1. 扫描二维码即可访问完整祝福页面</p>
+                    <p>2. 该二维码支持所有网络环境访问</p>
+                    <p>3. 分享给亲朋好友，让他们也能收到你的祝福</p>
+                    <p style="margin-top: 15px; background: #f5f5f5; padding: 10px; border-radius: 8px; word-break: break-all;">${currentUrl}</p>
+                `;
+                qrcode.appendChild(infoDiv);
+                
+            } catch (error) {
+                console.error('二维码生成异常:', error);
+                qrcode.innerHTML = '<p style="color: red;">二维码生成失败：' + error.message + '</p>';
+            }
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('load', function() {
+            initBackground();
+        });</script>
+</body>
+</html>

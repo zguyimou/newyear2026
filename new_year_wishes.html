@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年新年祝福</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 新年背景装饰 */
+        .background-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .decoration-item {
+            position: absolute;
+            opacity: 0.15;
+            font-size: 120px;
+            color: #c0392b;
+            font-weight: bold;
+            user-select: none;
+        }
+        
+        .fu-1 {
+            top: 10%;
+            left: 10%;
+            transform: rotate(-15deg);
+        }
+        
+        .fu-2 {
+            top: 20%;
+            right: 15%;
+            transform: rotate(10deg);
+            color: #229954;
+        }
+        
+        .fu-3 {
+            bottom: 15%;
+            left: 15%;
+            transform: rotate(5deg);
+            color: #e67e22;
+        }
+        
+        .fu-4 {
+            bottom: 20%;
+            right: 10%;
+            transform: rotate(-10deg);
+            color: #8e44ad;
+        }
+        
+        .lantern {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            background-color: #c0392b;
+            border-radius: 50% 50% 20% 20%;
+            opacity: 0.2;
+        }
+        
+        .lantern::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 20px;
+            background-color: #f1c40f;
+            border-radius: 5px;
+        }
+        
+        .lantern-1 {
+            top: 15%;
+            left: 20%;
+        }
+        
+        .lantern-2 {
+            top: 25%;
+            right: 25%;
+            background-color: #229954;
+        }
+        
+        .lantern-3 {
+            bottom: 25%;
+            left: 25%;
+            background-color: #e67e22;
+        }
+        
+        .lantern-4 {
+            bottom: 15%;
+            right: 20%;
+            background-color: #8e44ad;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #fafbfc;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: #3498db;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .arrow-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .arrow-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+        }
+        
+        .arrow-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+        
+        .arrow-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="background-decoration">
+        <div class="decoration-item fu-1">福</div>
+        <div class="decoration-item fu-2">福</div>
+        <div class="decoration-item fu-3">福</div>
+        <div class="decoration-item fu-4">福</div>
+        <div class="lantern lantern-1"></div>
+        <div class="lantern lantern-2"></div>
+        <div class="lantern lantern-3"></div>
+        <div class="lantern lantern-4"></div>
+    </div>
+    
+    <div class="container">
+        <h1>2026年新年祝福</h1>
+        
+        <div class="form-group">
+            <label for="relationship">选择关系</label>
+            <select id="relationship">
+                <option value="同学">同学</option>
+                <option value="密友">密友</option>
+                <option value="爱人">爱人</option>
+                <option value="亲人">亲人</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label id="nameLabel">请输入同学的姓名或称呼</label>
+            <input type="text" id="nameInput" placeholder="请输入姓名">
+        </div>
+        
+        <div class="arrow-container">
+            <button class="arrow-btn" id="nextBtn">
+                →
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        const relationshipSelect = document.getElementById('relationship');
+        const nameLabel = document.getElementById('nameLabel');
+        const nameInput = document.getElementById('nameInput');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        relationshipSelect.addEventListener('change', function() {
+            const selected = this.value;
+            nameLabel.textContent = `请输入${selected}的姓名或称呼`;
+            nameInput.placeholder = `请输入${selected}的姓名或称呼`;
+        });
+        
+        nextBtn.addEventListener('click', function() {
+            const relationship = relationshipSelect.value;
+            const name = nameInput.value.trim();
+            
+            if (name) {
+                // 根据选择的关系跳转到对应的祝福页面
+                if (relationship === '同学') {
+                    window.location.href = `classmate_wish.html?name=${encodeURIComponent(name)}`;
+                } else if (relationship === '密友') {
+                    window.location.href = `friend_wish.html?name=${encodeURIComponent(name)}`;
+                } else if (relationship === '爱人') {
+                    window.location.href = `lover_wish.html?name=${encodeURIComponent(name)}`;
+                } else if (relationship === '亲人') {
+                    window.location.href = `family_wish.html?name=${encodeURIComponent(name)}`;
+                } else {
+                    alert(`正在生成给${relationship}${name}的新年祝福...`);
+                }
+            } else {
+                alert('请输入姓名');
+            }
+        });
+        
+        // 回车触发跳转
+        nameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                nextBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密友新年祝福</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #98fb98;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 友情相关背景元素 */
+        .friendship-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff6b6b;
+            opacity: 0.5;
+            transform: rotate(45deg);
+        }
+        
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff6b6b;
+            border-radius: 50%;
+        }
+        
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart::after {
+            top: 0;
+            left: -10px;
+        }
+        
+        .heart:nth-child(2n) {
+            background-color: #4ecdc4;
+        }
+        
+        .heart:nth-child(2n)::before,
+        .heart:nth-child(2n)::after {
+            background-color: #4ecdc4;
+        }
+        
+        /* 主容器 */
+        .container {
+            text-align: center;
+            position: relative;
+        }
+        
+        /* 标题 */
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: 600;
+        }
+        
+        /* 双拳对碰容器 */
+        .fists-container {
+            position: relative;
+            width: 200px;
+            height: 80px;
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .fist {
+            font-size: 80px;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+        
+        .fist-left {
+            margin-right: -5px;
+        }
+        
+        .fist-right {
+            margin-left: -5px;
+        }
+        
+        /* 双拳分开的动画 */
+        .fists-container.separated .fist-left {
+            transform: translateX(-100px);
+        }
+        
+        .fists-container.separated .fist-right {
+            transform: translateX(100px);
+        }
+        
+        /* 锦旗形状的祝福框 */
+        .banner-container {
+            position: relative;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .banner-container.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .banner {
+            background-color: #ffd700;
+            padding: 30px 40px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            color: #8b4513;
+        }
+        
+        /* 锦旗的三角装饰 */
+        .banner::before,
+        .banner::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid #ffd700;
+        }
+        
+        .banner::before {
+            left: 0;
+        }
+        
+        .banner::after {
+            right: 0;
+        }
+        
+        /* 锦旗的顶部装饰 */
+        .banner-top {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 20px;
+            background-color: #cd853f;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        /* 祝福内容 */
+        .wish-text {
+            font-size: 18px;
+            line-height: 1.8;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* 重新生成按钮 */
+        .regenerate-btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .regenerate-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- 友情相关背景元素 -->
+    <div class="friendship-decoration" id="friendshipDecoration"></div>
+    
+    <div class="container">
+        <h1>密友新年祝福</h1>
+        
+        <!-- 双拳对碰图标 -->
+        <div class="fists-container" id="fistsContainer">
+            <div class="fist fist-left">🤜</div>
+            <div class="fist fist-right">🤛</div>
+        </div>
+        
+        <!-- 锦旗形状的祝福框 -->
+        <div class="banner-container" id="bannerContainer">
+            <div class="banner-top"></div>
+            <div class="banner">
+                <div class="wish-text" id="wishText"></div>
+            </div>
+        </div>
+        
+        <!-- 重新生成按钮 -->
+        <button class="regenerate-btn" onclick="generateWish()">重新生成祝福</button>
+        <button class="regenerate-btn" onclick="generateQRCode()" style="margin-top: 10px;">生成二维码</button>
+        <div id="qrcodeContainer" style="margin-top: 20px; display: none;">
+            <div id="qrcode" style="margin: 0 auto; width: 200px; height: 200px;"></div>
+            <p style="margin-top: 10px; font-size: 14px; color: #666;">扫码分享祝福</p>
+        </div>
+    </div>
+    
+    <script>
+        // 密友间祝福语言库（与同学不重复）
+        const friendWishes = [
+            "{name}，我的好兄弟/闺蜜！新年快乐！新的一年咱们要继续一起疯一起笑，你有什么事随时找我，咱们的友情要一直好好的！",
+            "嘿，{name}！新年快乐！感谢你一直陪在我身边，咱们的友情比什么都珍贵。新的一年祝你一切顺利，有空多聚聚！",
+            "{name}！新年好呀！咱们认识这么久了，友情一直没变。新的一年祝你身体健康，天天开心，有机会咱们再一起去玩！",
+            "{name}，我的好伙伴！新年快乐！新的一年希望你能实现自己的目标，不管遇到什么困难，我永远在你身边支持你！",
+            "嘿，{name}！新年快乐！咱们这么多年的交情，不用多说什么，你懂的。新的一年祝你顺顺利利，开开心心！",
+            "{name}，新年快乐！咱们的友情是我最珍惜的财富。新的一年希望你能收获更多快乐，有空咱们一起去吃好吃的！",
+            "{name}，我的好闺蜜/兄弟！新年快乐！新的一年祝你事业有成，爱情甜蜜，咱们的友情要一直延续下去！",
+            "嘿，{name}！新年到啦！祝你在新的一年里心想事成，每天都过得充实快乐。咱们有空常联系，别疏远了！",
+            "{name}，新年快乐！感谢你这么多年的陪伴，咱们的友情要像老酒一样，越陈越香。新的一年祝你一切都好！",
+            "{name}，我的挚友！新年快乐！新的一年希望你能保持初心，勇敢追逐自己的梦想，我永远支持你！"
+        ];
+        
+        // 获取URL参数
+        function getUrlParams() {
+            const params = {};
+            const url = window.location.href;
+            const paramStr = url.split('?')[1] || '';
+            const paramPairs = paramStr.split('&');
+            
+            paramPairs.forEach(pair => {
+                const [key, value] = pair.split('=');
+                if (key) {
+                    params[decodeURIComponent(key)] = decodeURIComponent(value || '');
+                }
+            });
+            
+            return params;
+        }
+        
+        // 生成随机祝福
+        function generateWish() {
+            const params = getUrlParams();
+            const name = params.name || '密友';
+            
+            const randomIndex = Math.floor(Math.random() * friendWishes.length);
+            let wish = friendWishes[randomIndex];
+            wish = wish.replace('{name}', name);
+            
+            document.getElementById('wishText').textContent = wish;
+        }
+        
+        // 初始化背景元素
+        function initBackground() {
+            const decoration = document.getElementById('friendshipDecoration');
+            
+            // 创建爱心元素
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.transform = `rotate(${Math.random() * 360}deg) scale(${Math.random() * 0.5 + 0.5})`;
+                heart.style.animation = `float ${Math.random() * 4 + 2}s ease-in-out infinite`;
+                decoration.appendChild(heart);
+            }
+        }
+        
+        // 双拳点击事件
+        document.querySelector('.fists-container').addEventListener('click', function() {
+            if (!this.classList.contains('separated')) {
+                this.classList.add('separated');
+                const bannerContainer = document.getElementById('bannerContainer');
+                setTimeout(() => {
+                    bannerContainer.classList.add('show');
+                    generateWish();
+                }, 300);
+            }
+        });
+        
+        // 浮动动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0) rotate(0deg) scale(1);
+                }
+                50% {
+                    transform: translateY(-15px) rotate(180deg) scale(1.1);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // 生成二维码函数
+        function generateQRCode() {
+            const qrcodeContainer = document.getElementById('qrcodeContainer');
+            const qrcode = document.getElementById('qrcode');
+            
+            // 显示加载状态
+            qrcode.innerHTML = '<p style="font-size: 16px; color: #666;">正在生成二维码...</p>';
+            qrcodeContainer.style.display = 'block';
+            
+            try {
+                // 清空容器
+                qrcode.innerHTML = '';
+                
+                // 获取当前页面的完整URL
+                const currentUrl = window.location.href;
+                
+                // 直接使用img标签，设置src为QRServer API
+                const qrImg = document.createElement('img');
+                const qrSize = 250;
+                // 使用更可靠的二维码生成服务
+                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${qrSize}x${qrSize}&data=${encodeURIComponent(currentUrl)}&ecc=L`;
+                qrImg.src = qrUrl;
+                qrImg.alt = '祝福二维码';
+                qrImg.style.width = `${qrSize}px`;
+                qrImg.style.height = `${qrSize}px`;
+                qrImg.style.border = '1px solid #eee';
+                qrImg.style.padding = '5px';
+                qrImg.style.backgroundColor = '#fff';
+                
+                // 添加加载失败处理
+                qrImg.onerror = function() {
+                    console.error('二维码图片加载失败');
+                    qrcode.innerHTML = '<p style="color: red;">二维码生成失败，请检查网络连接</p>';
+                };
+                
+                // 添加到容器
+                qrcode.appendChild(qrImg);
+                
+                // 添加使用说明
+                const infoDiv = document.createElement('div');
+                infoDiv.style.marginTop = '15px';
+                infoDiv.style.fontSize = '14px';
+                infoDiv.style.color = '#666';
+                infoDiv.innerHTML = `
+                    <p>💡 使用说明：</p>
+                    <p style="font-weight: bold; color: #27ae60;">跨网络分享祝福</p>
+                    <p>1. 扫描二维码即可访问完整祝福页面</p>
+                    <p>2. 该二维码支持所有网络环境访问</p>
+                    <p>3. 分享给亲朋好友，让他们也能收到你的祝福</p>
+                    <p style="margin-top: 15px; background: #f5f5f5; padding: 10px; border-radius: 8px; word-break: break-all;">${currentUrl}</p>
+                `;
+                qrcode.appendChild(infoDiv);
+                
+            } catch (error) {
+                console.error('二维码生成异常:', error);
+                qrcode.innerHTML = '<p style="color: red;">二维码生成失败：' + error.message + '</p>';
+            }
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('load', function() {
+            initBackground();
+        });
+    </script>
+</body>
+</html>
